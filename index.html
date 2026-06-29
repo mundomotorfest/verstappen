@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemetría F1 | Análisis y Actualidad del Motor</title>
+    <style>
+        /* Estilos Base - Estética Limpia y Corporativa (Blanco, Gris Oscuro y Cyan) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            line-height: 1.7;
+        }
+
+        /* Línea superior estética */
+        .top-line {
+            height: 4px;
+            background: linear-gradient(90deg, #06b6d4 0%, #3b82f6 100%);
+        }
+
+        /* Cabecera Principal */
+        header {
+            background-color: #ffffff;
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #0f172a;
+            text-transform: uppercase;
+        }
+
+        header h1 span {
+            color: #06b6d4;
+        }
+
+        header p {
+            font-size: 11px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 3px;
+        }
+
+        /* Menú de Navegación de Alta Gama */
+        nav {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: center;
+            grid-gap: 40px;
+            padding: 15px 0;
+        }
+
+        nav a {
+            color: #475569;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        nav a:hover, nav a.active {
+            color: #06b6d4;
+        }
+
+        /* Layout de dos columnas desequilibradas */
+        .main-container {
+            max-width: 1140px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            grid-gap: 40px;
+        }
+
+        /* Columna de la Noticia */
+        .content-area {
+            background-color: #ffffff;
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .tag-breaking {
+            background-color: #fee2e2;
+            color: #ef4444;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 34px;
+            font-weight: 800;
+            line-height: 1.3;
+            color: #0f172a;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .author-box {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        /* Imagen Principal */
+        .news-img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .img-sub {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 30px;
+            background-color: #f8fafc;
+            padding: 10px;
+            border-radius: 6px;
+            border-left: 3px solid #06b6d4;
+        }
+
+        /* Cuerpo del Texto */
+        .article-text p {
+            font-size: 16px;
+            color: #334155;
+            margin-bottom: 22px;
+            text-align: justify;
+        }
+
+        .quote-block {
+            background-color: #f0fdfa;
+            border-left: 4px solid #06b6d4;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .quote-block p {
+            font-style: italic;
+            font-size: 17px;
+            color: #0f172a;
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+
+        /* Columna Lateral (Sidebar) */
+        aside {
+            display: flex;
+            flex-direction: column;
+            grid-gap: 25px;
+        }
+
+        .side-panel {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .side-panel h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #0f172a;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 8px;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 13px;
+        }
+
+        .data-row:last-child {
+            border-bottom: none;
+        }
+
+        .data-label {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .data-value {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 35px;
+            font-size: 13px;
+            margin-top: 80px;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-line"></div>
+
+    <header>
+        <h1>TELEMETRÍA<span>F1</span></h1>
+        <p>Datos, rendimiento y análisis de la máxima categoría</p>
+    </header>
+
+    <nav>
+        <a href="#">Estrategia</a>
+        <a href="#" class="active">Análisis Técnico</a>
+        <a href="#">Telemetría</a>
+        <a href="#">Motores</a>
+    </nav>
+
+    <div class="main-container">
+        
+        <main class="content-area">
+            <span class="tag-breaking">Tensión en el Paddock</span>
+            <h2>Baztarrica rompe el silencio y apunta a Verstappen de cara a Alemania: "Tengo auto para superarlo y terminar con su soberbia en la pista"</h2>
+            
+            <div class="author-box">
+                Por <strong>Ing. Alejandro Méndez</strong> &nbsp;|&nbsp; Publicado el 16 de Noviembre, 2025
+            </div>
+
+            <img src="baztarrica.jpg" alt="Santiago Baztarrica telemetría" class="news-img">
+            <div class="img-sub">Guerra declarada: El descontento de Baztarrica con los comisarios y las maniobras límite de Verstappen llegó a su punto de ebullición.</div>
+
+            <div class="article-text">
+                <p>El ambiente técnico de la Fórmula 1 suele estar rodeado de números fríos, pero cuando la telemetría se cruza con las cuentas pendientes del pasado, el resultado es una bomba de tiempo. <strong>Santiago Baztarrica</strong> ha decidido abandonar la postura diplomática y disparó con microniño-pesada contra el líder del campeonato, dejando en claro que el Gran Premio de Alemania será el escenario de una batalla personal que excede lo estrictamente deportivo.</p>
+
+                <p>El trasfondo de este enojo no es nuevo, sino que arrastra las secuelas del polémico roce en la última carrera, donde una maniobra al límite de Verstappen dejó a Baztarrica fuera del podio. En los boxes todavía se respira la frustración por la falta de sanción de los comisarios deportivos, un hecho que el piloto argentino no ha olvidado y que utilizó como combustible para encender la previa en territorio europeo.</p>
+
+                <div class="quote-block">
+                    <p>"Hemos cruzado los datos de ritmo limpio y simulación de carrera. Sé perfectamente que tengo la herramienta para superarlo. Max está acostumbrado a que todos le cedan el paso por su nombre, pero conmigo las cosas van a ser distintas. En la última carrera me sacó de pista de una forma totalmente sucia y los comisarios miraron para otro lado. En Alemania, si me tira el auto de la misma manera, no me voy a achicar. Es hora de demostrarle que no es invencible", lanzó Baztarrica notablemente molesto.</p>
+                </div>
+
+                <p>Sin embargo, el picante de las declaraciones no se limitó únicamente a los aspectos técnicos y los roces de la pista. Fuentes cercanas al piloto revelaron una interna insólita que añade un condimento casi cinematográfico a esta rivalidad: la persona especial a la que Baztarrica busca impresionar y dedicarle sus victorias es, paradójicamente, una fanática declarada y ferviente del tricampeón neerlandés.</p>
+
+                <p>Al ser consultado entre risas por los cronistas en la zona mixta sobre este curioso detalle de su entorno íntimo, el piloto cambió el gesto serio por una sonrisa irónica, admitiendo que el desafío técnico en pista también se juega en el terreno del orgullo personal. Correr bajo la mirada de alguien crucial, sabiendo que su simpatía deportiva suele volcarse hacia el auto número 1 del rival, se ha transformado en el motor definitivo para buscar el triunfo del domingo.</p>
+
+                <div class="quote-block">
+                    <p>"Es una motivación un poco loca, sí. Hay una persona muy especial para mí que me apoya muchísimo, pero que tiene el pésimo gusto de ser re fanática de Verstappen (risas). Así que este fin de semana no solo corro por los ingenieros y por los puntos del campeonato; corro para ganarle al piloto que ella admira en la pista y demostrarle, de una vez por todas, quién tiene el verdadero ritmo", confesó.</p>
+                </div>
+
+                <p>Desde el punto de vista del análisis de datos, el monoplaza de Baztarrica respalda sus palabras. Las métricas de simulación arrojan una reducción de drag del 4.2% debido al nuevo diseño de los pontones y una ganancia sustancial de velocidad punta en las rectas largas. La mesa está servida para un fin de semana electrizante: entre datos de telemetría impecables, un enojo latente que busca revancha en cada frenada y una interna personal imperdible, el asfalto alemán promete arder a velocidades máximas.</p>
+            </div>
+        </main>
+
+        <aside>
+            
+            <div class="side-panel">
+                <h3>Datos del Monoplaza</h3>
+                <div class="data-row">
+                    <span class="data-label">Eficiencia Aerodinámica</span>
+                    <span class="data-value">+4.2%</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Velocidad Punta Máxima</span>
+                    <span class="data-value">348 km/h</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Desempeño vs P1</span>
+                    <span class="data-value">-0.08s</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Historial de Roces</span>
+                    <span class="data-value">Pendiente</span>
+                </div>
+            </div>
+
+            <div class="side-panel">
+                <h3>Próximo Enfrentamiento</h3>
+                <p style="font-size: 13px; color: #475569; margin-bottom: 10px;"><strong>Gran Premio de Alemania</strong></p>
+                <p style="font-size: 12px; color: #64748b; line-height: 1.4;">El trazado germano será el escenario donde se contrastarán los dichos del piloto con la realidad del cronómetro.</p>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Telemetría F1 Analytics. Todos los derechos reservados. Análisis de alta competencia.</p>
+    </footer>
+
+</body>
+</html>
